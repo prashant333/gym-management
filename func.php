@@ -1,8 +1,8 @@
 <?php
 $con=mysqli_connect("localhost","root","","loginsystem");
 if(isset($_POST['login_submit'])){
-	$username=$_POST['username'];
-	$password=$_POST['password'];
+	$username=mysqli_real_escape_string($con,$_POST['username']);
+	$password=mysqli_real_escape_string($con,$_POST['password']);
 	$query="select * from logintb where username='$username' and password='$password'";
 	$result=mysqli_query($con,$query);
 	if(mysqli_num_rows($result)==1)
